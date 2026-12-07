@@ -1,0 +1,19 @@
+# Cordis loader overlay (top-level YAML array of PatchOptions): route dsh at the
+# local qwen27b-cyber lane (:8082). Apply with `dsh --patch <this file>`.
+# Needs Node >=24.22.3 + built repo. Key read from launch env OPENAI_API_KEY=sk-local
+# (use a fresh DSH_HOME so the real ~/.dsh credential-isolation patch doesn't override).
+# llama-server applies the model's own chat template on /v1/chat/completions.
+- id: llm-pi-ai
+  config:
+    providers:
+      local8082:
+        api: openai-completions
+        baseURL: http://127.0.0.1:8082/v1
+        apiKeyEnv: OPENAI_API_KEY
+        models:
+          - id: Qwen3.8-27B-Abliterated-Cyber-SFT
+            name: Qwen27B Cyber (Local :8082)
+- id: agent-default-model
+  config:
+    provider: local8082
+    model: Qwen3.8-27B-Abliterated-Cyber-SFT
